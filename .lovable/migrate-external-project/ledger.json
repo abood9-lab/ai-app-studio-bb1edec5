@@ -1,0 +1,15 @@
+[
+  {"capability": "code", "source": "github:abood9-lab/autonomous-creator-studio", "outcome": "migrate", "status": "in_progress", "next_action": "Copy source files and verify build"},
+  {"capability": "schema", "source": "drizzle/migrations/0000_import_creator_community_hub_schema.sql", "outcome": "migrate", "status": "pending", "next_action": "Apply the source migration to Lovable Cloud"},
+  {"capability": "records", "source": "source Lovable Cloud database", "outcome": "migrate", "status": "pending", "next_action": "Request CSV/JSON export of application tables after preview"},
+  {"capability": "auth_identities", "source": "source Lovable Cloud auth", "outcome": "migrate", "status": "pending", "next_action": "Enable sign-in methods; request user export (email + original id)"},
+  {"capability": "authorization", "source": "RLS policies + user_roles in source migration", "outcome": "migrate", "status": "pending", "next_action": "Applied with schema; verify"},
+  {"capability": "uploaded_files", "source": "Cloudinary / cloud_files", "outcome": "preserve", "status": "pending", "next_action": "Needs CLOUDINARY_URL secret"},
+  {"capability": "ai_providers", "source": "Lovable AI Gateway, OpenRouter, Groq, Gemini", "outcome": "preserve", "status": "pending", "next_action": "Request optional provider keys"},
+  {"capability": "daytona_sandbox", "source": "Daytona connector (UDC_DAYTONA_API_KEY)", "outcome": "preserve", "status": "pending", "next_action": "Request Daytona key"},
+  {"capability": "github_push", "source": "per-user GitHub token", "outcome": "preserve", "status": "pending", "next_action": "Needs PROJECT_SECRET_ENCRYPTION_KEY"},
+  {"capability": "supabase_oauth", "source": "SBOAUTH_CLIENT_ID/SECRET + /api/public/supabase-oauth/return", "outcome": "preserve", "status": "pending", "next_action": "Request OAuth app credentials; callback URL changes at cutover"},
+  {"capability": "public_endpoints", "source": "/api/public/cloud/$projectId, /api/public/supabase-oauth/return", "outcome": "preserve", "status": "pending", "next_action": "Verify routes respond"},
+  {"capability": "native_builds", "source": "user request", "outcome": "implement", "status": "pending", "next_action": "GitHub Actions builds for APK / desktop / iOS with downloadable artifacts and in-app preview"},
+  {"capability": "verification", "source": "all", "outcome": "verify", "status": "pending", "next_action": "Build, tests, browser check"}
+]
